@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الأستاذة إيمان عقل | فيزياء</title>
+    <meta name="description"
+        content="المنصة التعليمية الشاملة للفيزياء مع الأستاذة إيمان عقل. تفوق في الفيزياء بأسلوب عصري ومبسط.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Tajawal:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="splash.css">
+
+    <!-- PWA Configurations -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#7c3aed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="إيمان عقل">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker registered successfully!', reg))
+                    .catch(err => console.error('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <!-- AI Splash Screen -->
+    <div id="loader" class="splash-screen">
+        <div class="splash-particles"></div>
+        <div class="splash-content">
+            <div class="ai-visual-container">
+                <div class="orbital-ring ring-1"></div>
+                <div class="orbital-ring ring-2"></div>
+                <div class="orbital-ring ring-3"></div>
+                <div class="core-glow">
+                    <i class="fas fa-atom fa-spin-slow"></i>
+                </div>
+                <div class="scanner-line"></div>
+            </div>
+            <div class="text-content">
+                <h1 class="splash-title">
+                    <span class="prefix">منصة</span>
+                    <span class="name dynamic-teacher-name">إيمان عقل</span>
+                </h1>
+                <p class="splash-subtitle dynamic-slogan">عبقرية الفيزياء x قوة التكنولوجيا</p>
+            </div>
+            <div class="loading-container">
+                <div class="loading-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="loading-status">
+                    <span class="status-text">جاري تحميل البيانات...</span>
+                    <span class="percentage">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="bg-glow"></div>
+    <div class="bg-glow" style="animation-delay: -7s; filter: hue-rotate(45deg); opacity: 0.1;"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon" id="dynamic-logo-icon">
+                    <i class="fas fa-atom"></i>
+                </div>
+                <img id="dynamic-logo-img" style="display:none; height:40px; border-radius:8px; margin-right:10px;">
+                <span class="dynamic-teacher-name">إيمان عقل</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#about">عن الأستاذة</a></li>
+                <li><a href="#grades">المراحل التعليمية</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-primary" onclick="scrollToGrades()">انشاء حساب</button>
+                <button class="btn-outline-nav" onclick="openLoginModalIfAllowed()">تسجيل الدخول</button>
+            </div>
+            <button class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Theme Toggle Bar (Dark / Light) -->
+    <div id="theme-toggle-bar">
+        <button id="theme-toggle-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/الصباحي">
+            <i class="fas fa-moon" id="theme-toggle-icon"></i>
+            <span id="theme-toggle-label">الوضع الليلي</span>
+        </button>
+    </div>
+
+    <!-- Student Registration Modal -->
+    <div id="student-login-modal" class="modal" style="display: none; z-index: 5000;">
+        <div class="modal-content glass" style="max-width: 520px; width: 95%; position: relative;">
+            <!-- Official Header -->
+            <div
+                style="background: linear-gradient(135deg, rgba(99,102,241,0.25), rgba(212,175,55,0.15)); border-radius: 14px 14px 0 0; padding: 20px 24px 16px; margin: -0px -0px 0px -0px; border-bottom: 1px solid rgba(99,102,241,0.3); text-align: center; position: relative;">
+                <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px;">
+                    <i class="fas fa-graduation-cap" style="color:#a5b4fc; font-size:1.6rem;"></i>
+                    <h2
+                        style="margin: 0; font-size: 1.4rem; background: linear-gradient(135deg, #a5b4fc, #d4af37); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;">
+                        منصة الأستاذة إيمان عقل</h2>
+                </div>
+                <p style="margin:0; color:rgba(255,255,255,0.6); font-size:0.82rem;">📋 تسجيل بيانات الطالب — إجباري
+                    للوصول للمحتوى</p>
+                <!-- Close button — hidden when mandatory -->
+                <button class="modal-close-btn" onclick="closeLoginModalIfAllowed()"
+                    style="position:absolute; top:14px; left:14px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50%; width:34px; height:34px; display:flex; align-items:center; justify-content:center; cursor:pointer; color:rgba(255,255,255,0.7); font-size:1.1rem; transition:0.3s;"
+                    title="إغلاق">✕</button>
+            </div>
+
+            <div style="padding: 20px 24px 24px;">
+                <p id="registration-modal-subtitle"
+                    style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem; text-align:center;">سجّل
+                    بياناتك لتتمكن من الوصول للمحتوى التعليمي</p>
+
+                <!-- Step 1: Registration Form -->
+                <div id="registration-step">
+                    <!-- Grade Auto-detected Banner -->
+                    <div id="grade-auto-banner"
+                        style="background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.4); border-radius: 10px; padding: 10px 15px; margin-bottom: 18px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-graduation-cap" style="color: #818cf8;"></i>
+                        <span style="color: #c7d2fe; font-size: 0.9rem;">المرحلة الدراسية: <strong id="grade-auto-text"
+                                style="color: #a5b4fc;">سيتم تحديدها تلقائياً</strong></span>
+                    </div>
+
+                    <form id="student-login-form" onsubmit="handleStudentLogin(event)">
+                        <input type="hidden" id="student-grade" value="">
+
+                        <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <div class="form-group" style="margin: 0;">
+                                <label>الاسم الأول</label>
+                                <input type="text" id="student-fname" placeholder="الاسم الأول" required>
+                            </div>
+                            <div class="form-group" style="margin: 0;">
+                                <label>اسم الأب</label>
+                                <input type="text" id="student-sname" placeholder="اسم الأب" required>
+                            </div>
+                        </div>
+                        <div class="form-row"
+                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+                            <div class="form-group" style="margin: 0;">
+                                <label>اسم الجد</label>
+                                <input type="text" id="student-tname" placeholder="اسم الجد" required>
+                            </div>
+                            <div class="form-group" style="margin: 0;">
+                                <label>اسم العائلة</label>
+                                <input type="text" id="student-lname" placeholder="اسم العائلة" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 12px;">
+                            <label>المحافظة</label>
+                            <select id="student-governorate" required>
+                                <option value="" disabled selected>اختر المحافظة</option>
+                                <option>القاهرة</option>
+                                <option>الجيزة</option>
+                                <option>الإسكندرية</option>
+                                <option>الدقهلية</option>
+                                <option>البحيرة</option>
+                                <option>الفيوم</option>
+                                <option>الغربية</option>
+                                <option>الإسماعيلية</option>
+                                <option>المنوفية</option>
+                                <option>المنيا</option>
+                                <option>القليوبية</option>
+                                <option>الوادي الجديد</option>
+                                <option>السويس</option>
+                                <option>أسوان</option>
+                                <option>أسيوط</option>
+                                <option>بني سويف</option>
+                                <option>بورسعيد</option>
+                                <option>دمياط</option>
+                                <option>الشرقية</option>
+                                <option>جنوب سيناء</option>
+                                <option>كفر الشيخ</option>
+                                <option>مطروح</option>
+                                <option>الأقصر</option>
+                                <option>قنا</option>
+                                <option>شمال سيناء</option>
+                                <option>سوهاج</option>
+                                <option>البحر الأحمر</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row"
+                            style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+                            <div class="form-group" style="margin: 0;">
+                                <label>رقم هاتف الطالب</label>
+                                <input type="tel" id="student-phone" placeholder="01XXXXXXXXX" required>
+                            </div>
+                            <div class="form-group" style="margin: 0;">
+                                <label>رقم هاتف ولي الأمر</label>
+                                <input type="tel" id="student-parent-phone" placeholder="01XXXXXXXXX" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-100"
+                            style="margin-top: 20px; padding: 14px; font-size: 1rem; background: linear-gradient(135deg, #6366f1, #d4af37);">
+                            <i class="fas fa-check-circle"></i> تسجيل والدخول للمنصة
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Voucher Activation -->
+                <div id="voucher-step" style="display: none;">
+                    <div id="voucher-direct-section"
+                        style="background: rgba(212, 175, 55, 0.08); border: 1px dashed rgba(212, 175, 55, 0.3); border-radius: 12px; padding: 15px; margin-bottom: 20px;">
+                        <p
+                            style="color: var(--primary-light); font-size: 0.85rem; margin-bottom: 12px; text-align: center;">
+                            <i class="fas fa-key"></i> مبروك! تم تسجيلك بنجاح. هل لديك كود تفعيل؟
+                        </p>
+                        <div style="display: flex; gap: 8px;">
+                            <input type="text" id="direct-voucher-input" placeholder="أدخل كود التفعيل هنا"
+                                style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: #000; color: #fff; font-family: monospace; text-align: center;">
+                            <button type="button" class="btn-primary" onclick="activateGradeWithVoucher()"
+                                style="white-space: nowrap; padding: 10px 15px;">تفعيل</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-outline w-100"
+                        onclick="document.getElementById('student-login-modal').style.display='none'"
+                        style="margin-top: 10px; padding: 12px; background: rgba(255,255,255,0.03); color: var(--text-muted); border-color: rgba(255,255,255,0.1);">
+                        إكمال للمنصة (بدون تفعيل) <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content reveal-left">
+                    <div class="badge dynamic-slogan">نحو القمة في الفيزياء</div>
+                    <h1 id="hero-main-title">أستاذة / إيمان عقل</h1>
+                    <p class="reveal">حلها... يمكن تطلع الإجابة صح!</p>
+                    <div class="hero-btns">
+                        <button class="btn-primary btn-lg" onclick="scrollToGrades()">اختر مرحلتك التعليمية</button>
+                        <button class="btn-outline btn-lg" onclick="openIntroVideo()"><i class="fas fa-play"></i> فيديو
+                            تعريفي</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="math-card reveal">
+                        <div class="card-glass">
+                            <svg viewBox="0 0 380 380" class="math-main-logo" role="img" aria-label="Physics Atom Design">
+                                <g transform="translate(190,190)">
+                                    <ellipse cx="0" cy="0" rx="150" ry="60" fill="none" stroke="#7c3aed" stroke-width="4" opacity="0.85"></ellipse>
+                                    <ellipse cx="0" cy="0" rx="150" ry="60" fill="none" stroke="#7c3aed" stroke-width="4" opacity="0.85" transform="rotate(60)"></ellipse>
+                                    <ellipse cx="0" cy="0" rx="150" ry="60" fill="none" stroke="#7c3aed" stroke-width="4" opacity="0.85" transform="rotate(120)"></ellipse>
+                                    <circle cx="0" cy="0" r="26" fill="#7c3aed"></circle>
+                                    <circle cx="150" cy="0" r="9" fill="#d4af37"></circle>
+                                    <circle cx="-75" cy="52" r="9" fill="#d4af37" transform="rotate(60)"></circle>
+                                    <circle cx="-75" cy="-52" r="9" fill="#d4af37" transform="rotate(120)"></circle>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="floating-icons">
+                        <i class="fas fa-bolt floating" style="--d: 1s; --x: 20%; --y: 10%;"></i>
+                        <i class="fas fa-magnet floating" style="--d: 2s; --x: 80%; --y: 30%;"></i>
+                        <i class="fas fa-lightbulb floating" style="--d: 3s; --x: 10%; --y: 70%;"></i>
+                        <i class="fas fa-atom floating" style="--d: 4s; --x: 70%; --y: 80%;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section reveal">
+            <div class="container">
+                <div class="about-wrapper">
+                    <div class="about-image">
+                        <div class="image-frame" id="about-image-frame" style="display:flex; align-items:center; justify-content:center; min-height:340px; background: var(--gradient-2);">
+                            <i class="fas fa-atom" id="about-default-icon"></i>
+                            <img id="hero-teacher-img" class="teacher-portrait" style="display:none;" alt="الأستاذة إيمان عقل">
+                            <div class="experience-badge">
+                                <span>+10</span>
+                                <p>سنوات خبرة</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <div class="badge dynamic-slogan">من هي الأستاذة؟</div>
+                        <h2>الأستاذة <span class="gradient-text dynamic-teacher-name">إيمان عقل</span></h2>
+                        <h3>خبيرة مادة الفيزياء للثانوية العامة والبكالوريا</h3>
+                        <p>بخبرة تمتد لسنوات في تدريس مادة الفيزياء، استطاعت الأستاذة إيمان عقل بناء منهجية تعليمية
+                            فريدة تركز على الفهم العميق قبل الحفظ. نهدف إلى جعل الفيزياء المادة الأمتع والأسهل في رحلتك
+                            الدراسية.</p>
+
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <h4>99%</h4>
+                                <p>نسبة النجاح</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>+2000</h4>
+                                <p>طالب متفوق</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>100</h4>
+                                <p>دروس مصورة</p>
+                            </div>
+                        </div>
+
+                        <div class="features-list">
+                            <div class="feature-line">
+                                <i class="fas fa-star"></i>
+                                <span>شرح مبسط يجمع بين التأسيس والتميز.</span>
+                            </div>
+                            <div class="feature-line">
+                                <i class="fas fa-star"></i>
+                                <span>نظام تقييم مستمر واختبارات تحاكي النظام الجديد.</span>
+                            </div>
+                            <div class="feature-line">
+                                <i class="fas fa-star"></i>
+                                <span>متابعة خاصة لكل طالب لضمان أعلى الدرجات.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Physics Branches Section -->
+        <section id="branches" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2>فروع مادة <span class="gradient-text">الفيزياء</span> المسجلة</h2>
+                    <p>نقدم شرحاً وافياً وشاملاً لكافة فروع الفيزياء للمنهج المصري المطور</p>
+                </div>
+                <div class="branches-grid">
+                    <div class="branch-item">
+                        <div class="branch-icon-box">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>الميكانيكا</h3>
+                        <p>بناء الأسس الفيزيائية</p>
+                    </div>
+                    <div class="branch-item">
+                        <div class="branch-icon-box">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>الكهرباء</h3>
+                        <p>التيار الكهربي والدوائر</p>
+                    </div>
+                    <div class="branch-item">
+                        <div class="branch-icon-box">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>الضوء والبصريات</h3>
+                        <p>الانعكاس والانكسار الضوئي</p>
+                    </div>
+                    <div class="branch-item">
+                        <div class="branch-icon-box">
+                            <i class="fas fa-magnet"></i>
+                        </div>
+                        <h3>المغناطيسية</h3>
+                        <p>الكهرومغناطيسية وتطبيقاتها</p>
+                    </div>
+                    <div class="branch-item">
+                        <div class="branch-icon-box">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <h3>الفيزياء الحديثة</h3>
+                        <p>الذرة والنواة والإشعاع</p>
+                    </div>
+                    <div class="branch-item">
+                        <div class="branch-icon-box">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <h3>الاستاتيكا</h3>
+                        <p>علم الاتزان والقوى</p>
+                    </div>
+                    <div class="branch-item">
+                        <div class="branch-icon-box">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>الديناميكا</h3>
+                        <p>قوانين الحركة والسرعة</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grade Selection Section -->
+        <section id="grades" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2>اختر مرحلتك التعليمية</h2>
+                    <p>نقدم محتوى متخصص لكل مرحلة دراسية لضمان أقصى استفادة</p>
+                </div>
+                <div class="grades-grid" id="grades-grid-container">
+                    <!-- يتم بناء كروت المراحل التعليمية ديناميكياً من app.js (دعم صورة مخصصة لكل مرحلة) -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Content Section (Initially Hidden) -->
+        <section id="content-display" class="section hidden">
+            <div class="container">
+                <div class="content-header" style="flex-wrap: wrap; gap: 10px;">
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button class="btn-back" onclick="goBackToGrades()"><i class="fas fa-arrow-right"></i>
+                            العودة</button>
+                        <h2 id="current-grade-title" style="margin: 0;">اسم المرحلة</h2>
+                    </div>
+                    <button class="btn-primary" id="subscribe-btn" onclick="openSubscriptionModal()"
+                        style="background: var(--gradient-1); margin-right: auto;">
+                        <i class="fas fa-star neon-text"></i> اشترك الآن
+                    </button>
+                </div>
+
+                <!-- Branch Selection Bar -->
+                <div id="branch-selection" class="branch-tabs-container">
+                    <!-- Dynamic Branches Loaded from JS -->
+                </div>
+
+
+                <!-- Lessons & Exams Tabs -->
+                <div class="content-tabs">
+                    <button class="tab-btn active" data-tab="lessons">الدروس المرئية</button>
+                    <button class="tab-btn" data-tab="packages">📦 الباقات</button>
+                    <button class="tab-btn" data-tab="exams">الاختبارات</button>
+                    <button class="tab-btn" data-tab="files">المذكرات والملفات</button>
+                </div>
+
+                <div id="lessons-tab" class="tab-content active">
+                    <div id="lessons-list" class="items-grid">
+                        <!-- Dynamic Lessons -->
+                    </div>
+                </div>
+
+                <div id="packages-tab" class="tab-content">
+                    <div id="packages-list" class="packages-grid">
+                        <!-- Dynamic Packages -->
+                    </div>
+                </div>
+
+                <div id="exams-tab" class="tab-content">
+                    <div id="exams-list" class="items-grid">
+                        <!-- Dynamic Exams -->
+                    </div>
+                </div>
+
+                <div id="files-tab" class="tab-content">
+                    <div id="files-list" class="items-grid">
+                        <!-- Dynamic Files -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Package Subscribe Modal -->
+        <div id="package-subscribe-modal" class="modal" style="display:none; z-index:5000;">
+            <div class="modal-content glass" style="max-width:500px; width:95%;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <h2 style="margin:0; font-size:1.4rem;">📦 <span id="pkg-modal-name"></span></h2>
+                    <button onclick="document.getElementById('package-subscribe-modal').style.display='none'"
+                        style="background:none;border:none;color:var(--text-muted);font-size:1.5rem;cursor:pointer;">✕</button>
+                </div>
+                <div id="pkg-modal-info" style="margin-bottom:20px;"></div>
+                <!-- Voucher activation -->
+                <div
+                    style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);border-radius:12px;padding:16px;margin-bottom:16px;">
+                    <p style="color:#a5b4fc;font-size:0.9rem;margin-bottom:10px;"><i class="fas fa-key"></i> عندك كود
+                        تفعيل؟ أدخله هنا:</p>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="pkg-voucher-input" placeholder="أدخل كود الباقة"
+                            style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(99,102,241,0.5);background:#0a0a0a;color:#fff;font-family:monospace;">
+                        <button class="btn-primary" onclick="activatePackageVoucher()" style="white-space:nowrap;"><i
+                                class="fas fa-check"></i> تفعيل</button>
+                    </div>
+                </div>
+                <!-- WhatsApp subscribe -->
+                <div style="text-align:center;">
+                    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:12px;">أو اشترك الآن وادفع عبر
+                        فودافون كاش:</p>
+                    <button class="btn-primary w-100" onclick="subscribeViaWhatsApp()"
+                        style="background:linear-gradient(135deg,#25d366,#128c7e);font-size:1rem;padding:14px;">
+                        <i class="fab fa-whatsapp"></i> اشترك الآن عبر واتساب
+                    </button>
+                    <p style="color:var(--text-muted);font-size:0.78rem;margin-top:10px;">سيتم تحويلك لواتساب الأستاذة
+                        لإتمام الاشتراك واستلام الكود</p>
+                </div>
+            </div>
+        </div>
+        <!-- Contact Section -->
+        <section id="contact" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <h2>تواصل معنا</h2>
+                    <p>نحن هنا للرد على استفساراتكم ومساعدتكم في أي وقت</p>
+                </div>
+                <div class="contact-wrapper">
+                    <div class="contact-info-cards">
+                        <div class="info-card">
+                            <i class="fas fa-phone"></i>
+                            <h4>اتصل بنا</h4>
+                            <p id="contact-phone-display">قريباً</p>
+                            <a href="#" id="contact-tel-link" class="btn-link">اتصل الآن</a>
+                        </div>
+                        <div class="info-card">
+                            <fab class="fab fa-whatsapp"></fab>
+                            <h4>واتساب</h4>
+                            <p>مراسلة فورية</p>
+                            <a href="#" id="contact-wa-link2" target="_blank" class="btn-link">فتح المحادثة</a>
+                        </div>
+                        <div class="info-card">
+                            <i class="fas fa-comment-sms"></i>
+                            <h4>رسائل SMS</h4>
+                            <p>ارسل استفسارك</p>
+                            <a href="#" id="contact-sms-link" class="btn-link">ارسال رسالة</a>
+                        </div>
+                    </div>
+                    <div class="contact-form-container glass">
+                        <form id="contact-form" onsubmit="sendWhatsAppMessage(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>الاسم بالكامل</label>
+                                    <input type="text" id="contact-name" placeholder="أدخل اسمك" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>رقم الهاتف</label>
+                                    <input type="tel" id="contact-phone" placeholder="012XXXXXXXX" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>المرحلة الدراسية</label>
+                                <select id="contact-grade" required>
+                                    <option value="" disabled selected>اختر المرحلة</option>
+                                    <option value="الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                                    <option value="الأول الثانوي">الصف الأول الثانوي</option>
+                                    <option value="الثاني الثانوي">الصف الثاني الثانوي</option>
+                                    <option value="الثالث الثانوي - علمي">الصف الثالث الثانوي (علمي)</option>
+                                    <option value="الثالث الثانوي - أدبي">الصف الثالث الثانوي (أدبي)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>رسالتك</label>
+                                <textarea id="contact-message" placeholder="اكتب ما يدور في ذهنك هنا..."
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary w-100">إرسال عبر واتساب <i
+                                    class="fab fa-whatsapp"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <h2>دخول المسؤول</h2>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="admin-password" placeholder="••••••••">
+            </div>
+            <button id="login-confirm" class="btn-primary w-100">دخول</button>
+        </div>
+    </div>
+
+    <!-- Intro Video Modal -->
+    <div id="intro-modal" class="modal">
+        <div class="modal-content video-modal-content glass">
+            <span class="close-modal" onclick="closeIntroVideo()">&times;</span>
+            <div class="video-container-wrapper" id="intro-video-wrapper">
+                <iframe id="intro-video-iframe" src="" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                <div class="video-overlay-shield total-shield" onclick="togglePlayPause('intro')"
+                    ondblclick="toggleFullscreen('intro-video-wrapper')">
+                    <div class="play-overlay">
+                        <i class="fas fa-play"></i>
+                    </div>
+                    <div class="shield-top"></div>
+                    <div class="shield-center-top"></div>
+                    <div class="shield-bottom-right"></div>
+                    <div class="shield-bottom-left"></div>
+                    <div class="custom-controls">
+                        <button class="custom-seek-btn" onclick="event.stopPropagation(); seek('intro', -10)"
+                            title="تراجع 10 ثواني">
+                            <i class="fas fa-undo"></i>
+                        </button>
+                        <div class="progress-container" onclick="event.stopPropagation(); handleSeek(event, 'intro')">
+                            <div class="progress-bar" id="progress-intro"></div>
+                        </div>
+                        <button class="custom-seek-btn" onclick="event.stopPropagation(); seek('intro', 10)"
+                            title="تقدم 10 ثواني">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                        <button class="custom-fs-btn" title="تكبير الشاشة"
+                            onclick="event.stopPropagation(); toggleFullscreen('intro-video-wrapper')">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Overlay) -->
+    <div id="admin-dashboard" class="admin-overlay hidden">
+        <div class="admin-mobile-header">
+            <button class="admin-menu-toggle" onclick="hideAdminDashboard()" title="إغلاق لوحة التحكم">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="admin-logo" style="margin-bottom: 0; font-size: 1.2rem;">لوحة التحكم</div>
+            <button class="admin-menu-toggle" onclick="toggleAdminSidebar(this)" title="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="admin-container">
+            <div id="admin-sidebar" class="admin-sidebar">
+                <div class="admin-logo desktop-only">لوحة التحكم</div>
+                <ul class="admin-nav">
+                    <li class="active" data-section="dashboard"><i class="fas fa-chart-line"></i> الإحصائيات العامة</li>
+                    <li data-section="add-lesson"><i class="fas fa-video"></i> إضافة درس فيديو</li>
+                    <li data-section="add-package"><i class="fas fa-box-open"></i> إضافة باقة</li>
+                    <li data-section="manage-grades"><i class="fas fa-layer-group"></i> إدارة المراحل التعليمية</li>
+                    <li data-section="add-exam"><i class="fas fa-file-alt"></i> إضافة اختبار</li>
+                    <li data-section="add-file"><i class="fas fa-file-pdf"></i> إضافة مذكرة/ملف</li>
+                    <li data-section="vouchers"><i class="fas fa-key"></i> أكواد التفعيل</li>
+                    <li data-section="student-results"><i class="fas fa-poll-h"></i> نتائج الطلاب</li>
+                    <li data-section="students-list"><i class="fas fa-user-graduate"></i> قائمة الطلاب</li>
+                    <li data-section="visits-log"><i class="fas fa-history"></i> سجل الزيارات اليومية</li>
+                    <li data-section="manage-groups"><i class="fas fa-users-cog"></i> إدارة المجموعات</li>
+                    <li data-section="settings"><i class="fas fa-cog"></i> الإعدادات</li>
+                    <li data-section="reset-system" style="color: #ef4444;"><i class="fas fa-trash-alt"></i> تصفير
+                        النظام (بدء العمل الرسمي)</li>
+                </ul>
+                <button class="btn-secondary" onclick="toggleTheme()" style="margin-bottom:10px; display:flex; align-items:center; justify-content:center; gap:8px;">
+                    <i class="fas fa-moon" id="admin-theme-toggle-icon"></i>
+                    <span id="admin-theme-toggle-label">الوضع الليلي</span>
+                </button>
+                <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+            </div>
+            <div class="admin-main">
+                <div id="admin-content-area">
+                    <!-- Standard Content -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="logo">
+                        <div id="dynamic-logo-icon-footer">
+                            <i class="fas fa-atom"></i>
+                        </div>
+                        <span class="dynamic-teacher-name">إيمان عقل</span>
+                    </div>
+                    <p>نسخر التكنولوجيا لخدمة الطالب وتغيير نظرة الطلاب للفيزياء.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#grades">المراحل التعليمية</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>تابعنا</h3>
+                    <div class="social-icons">
+                        <a href="#" target="_blank" id="fb-social-link"><i
+                                class="fab fa-facebook"></i></a>
+                        <a href="#" target="_blank" id="yt-social-link"><i
+                                class="fab fa-youtube"></i></a>
+                        <a href="#" target="_blank" id="tk-social-link"><i
+                                class="fab fa-tiktok"></i></a>
+                        <a href="https://wa.me/201155538614" target="_blank" id="wa-contact-link"><i
+                                class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom"
+                style="display:flex; flex-direction:column; align-items:center; gap:15px; padding-bottom: 30px;">
+                <button id="admin-login-btn" class="btn-admin-link"><i class="fas fa-lock"></i> دخول المسؤول</button>
+                <div style="width:100%; height:1px; background:var(--glass-border); margin: 5px 0;"></div>
+                <p>&copy; 2026 جميع الحقوق محفوظة للأستاذة إيمان عقل</p>
+                <p>تصميم المهندس <span class="gradient-text">أحمد عمرو ابوالحاج</span> 01001352771</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" id="floating-wa-btn" class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- PWA Installation Banner -->
+    <div id="pwa-install-banner" class="glass" style="display: none;">
+        <button id="pwa-close-btn" class="pwa-close-btn" aria-label="إغلاق">&times;</button>
+        <div class="pwa-content">
+            <img src="ايقونة التطبيق.jpeg" alt="إيمان عقل" class="pwa-logo">
+            <div class="pwa-text-details">
+                <h4 class="pwa-title">تطبيق إيمان عقل</h4>
+                <p class="pwa-desc">تصفح المنصة بشكل أسرع وأسهل من خلال تثبيتها كتطبيق على جهازك</p>
+            </div>
+        </div>
+        <div class="pwa-actions">
+            <button id="pwa-install-btn" class="btn-primary pwa-btn-install">تثبيت التطبيق</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <!-- YouTube API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
